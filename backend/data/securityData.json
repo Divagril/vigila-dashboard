@@ -1,0 +1,13 @@
+{
+  "before": [
+    "Usuarios con privilegios excesivos",
+    "Datos sin cifrar en tránsito",
+    "Falta de rotación de claves IAM"
+  ],
+  "after": [
+    "Roles con principio de menor privilegio",
+    "Cifrado SSL/TLS activado",
+    "Rotación de claves automatizada con AWS KMS"
+  ]
+}
+

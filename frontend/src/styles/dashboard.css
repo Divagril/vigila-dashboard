@@ -1,0 +1,284 @@
+/* --- Estilos Globales y Centrado --- */
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #1d2129;
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* --- Contenedor Principal --- */
+.dashboard-container {
+  max-width: 1400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* --- Encabezado --- */
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.dashboard-header h1 {
+  font-size: 2.5rem;
+  color: #1a2c4e;
+  margin: 0;
+}
+.dashboard-header p {
+  font-size: 1.2rem;
+  color: #606770;
+  margin-top: 0.5rem;
+}
+
+/* --- Estructura de Sección --- */
+.dashboard-section {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+.dashboard-section:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.section-title {
+  font-size: 1.5rem;
+  color: #1a2c4e;
+  padding: 1rem 1.5rem;
+  margin: 0;
+  border-bottom: 1px solid #e9ebee;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-content {
+  padding: 1.5rem;
+}
+.section-description {
+  color: #606770;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+/* --- Botón de Prueba de Concepto (POC) --- */
+.poc-button {
+  display: block;
+  margin: 0 auto;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background-image: linear-gradient(45deg, #007bff, #0056b3);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+.poc-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Contenedor de Vigilancia --- */
+.vigilancia-container {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #2c3e50;
+  border-radius: 8px;
+  color: #ecf0f1;
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.vigilancia-container h4 {
+  text-align: center;
+  color: #fff;
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+.cameras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.camera-feed {
+  border: 2px solid #34495e;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.camera-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  background-color: #34495e;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+.rec-indicator {
+  color: #e74c3c;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* --- Estilos del Reproductor de Video Corregidos --- */
+.player-wrapper {
+  position: relative;
+  /* Usamos aspect-ratio para un enfoque más moderno y fiable */
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+  background-color: #000;
+  overflow: hidden; /* Muy importante */
+  flex-grow: 1;
+}
+.react-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important; /* Forzamos el tamaño con !important */
+  height: 100% !important; /* Forzamos el tamaño con !important */
+  z-index: 1; /* Aseguramos que esté visible */
+}
+
+/* --- Gráficos y Seguridad --- */
+/* Estilos base para chart-box y security-box (tamaño y modelo de caja) */
+.chart-box, .security-box {
+  min-width: 320px;
+  max-width: 800px;
+  box-sizing: border-box;
+  background-color: #ffffff; /* Consistent background */
+  border-radius: 12px; /* Consistent border-radius */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Consistent shadow */
+  padding: 1.5rem; /* Consistent padding */
+}
+
+/* Specific flex properties for chart-box (for centering its content) */
+.chart-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra el gráfico y los botones de filtro */
+}
+
+/* Estilo para chart-section, que contiene Performance y Storage */
+.chart-section {
+  display: flex;
+  justify-content: center; /* Centra el grupo de gráficos */
+  gap: 2rem;
+  flex-wrap: wrap; /* Permite que se envuelvan en pantallas pequeñas */
+  width: 100%; /* Asegura que chart-section tome todo el ancho disponible */
+}
+
+/* Estilos para Performance y Storage (chart-box dentro de chart-section) */
+.chart-section > .chart-box {
+  flex: 1 1 calc(50% - 1rem); /* Cada uno toma aprox. la mitad, considerando el gap */
+  max-width: calc(50% - 1rem); /* Previene que se hagan demasiado anchos individualmente */
+  min-width: 380px; /* Asegura un ancho mínimo decente para los gráficos */
+}
+
+/* Estilo para el gráfico de Costo cuando necesita ancho completo o prominencia */
+.cost-chart-full-width {
+  flex: none; /* Desactiva la flexión para este elemento específico */
+  width: 100%; /* Permite que el gráfico ocupe todo el ancho disponible */
+  max-width: 100%; /* Ocupa el 100% del espacio de su contenedor */
+  min-width: 600px; /* Asegura un ancho mínimo mayor */
+}
+
+/* Contenedor de los filtros de gráficos (generalizado para todos los gráficos con filtros) */
+.chart-filters {
+  display: flex;
+  flex-wrap: wrap; /* Permite que los botones salten de línea si no caben */
+  justify-content: center;
+  gap: 10px; /* Espacio entre botones */
+  margin-top: 1.5rem;
+  width: 100%; /* Asegura que el contenedor de filtros ocupe todo el ancho! */
+}
+
+.filter-button {
+  background-color: #3498db; /* Azul */
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  flex-shrink: 0; /* Evita que los botones se encojan excesivamente */
+}
+
+.filter-button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+.filter-button.reset-button {
+  background-color: #e74c3c; /* Rojo para reiniciar */
+}
+
+.filter-button.reset-button:hover {
+  background-color: #c0392b;
+}
+
+/* Estilos específicos para el security-box para que sus columnas internas estén lado a lado */
+.security-box {
+  display: flex; /* Ahora este display:flex es específico para security-box */
+  justify-content: space-between; /* Espacio entre las columnas 'Antes' y 'Después' */
+  gap: 2rem;
+  /* El flex, min-width, max-width viene de .chart-box, .security-box */
+}
+
+/* Estilos para las columnas dentro de security-box */
+.security-box .column {
+  flex: 1; /* Permite que las columnas se distribuyan el espacio equitativamente */
+  min-width: 250px; /* Asegura que las columnas no se encojan demasiado */
+}
+.column h3 {
+  border-bottom: 3px solid;
+  padding-bottom: 0.5rem;
+  margin-top: 0;
+}
+.column:first-of-type h3 { color: #e74c3c; border-bottom-color: #e74c3c; }
+.column:last-of-type h3 { color: #2ecc71; border-bottom-color: #2ecc71; }
+.column ul { list-style: none; padding: 0; }
+.column li { margin-bottom: 0.8rem; line-height: 1.5; }
+
+/* --- Reporte de Seguridad Simulado (usado para el reporte dentro de la simulación de cámaras) --- */
+.security-report {
+  background: #34495e;
+  padding: 1.5rem;
+  border-radius: 6px;
+  color: #ecf0f1; /* ¡Este es el cambio para el color de la letra! */
+}
+.security-report ul { list-style-type: none; padding: 0; }
+.security-report li {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  background: #2c3e50;
+  border-left: 4px solid;
+  border-radius: 4px;
+}
+li.severity-crítico { border-left-color: #e74c3c; }
+li.severity-importante { border-left-color: #f39c12; }
+li.severity-medio { border-left-color: #3498db; }

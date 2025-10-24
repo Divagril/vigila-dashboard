@@ -1,0 +1,7 @@
+{
+  "rds": {
+    "replicas_lectura": 3,
+    "lecturas_promedio": 75,
+    "escrituras_promedio": 25
+  }
+}

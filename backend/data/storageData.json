@@ -1,0 +1,7 @@
+{
+  "s3": {
+    "activo": 60,
+    "glacier": 30,
+    "eliminado": 10
+  }
+}
